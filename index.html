@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kalkulačka Katodové Ochrany a Galvanických Anod MTO — Plynovody (ČSN EN 12954), AC Mitigace Zinkovým Páskem (ČSN EN 15280), Nádrže API 651 a Hlubinné Zemniče ICCP | CathPro</title>
+  <meta name="description" content="Inženýrská MTO kalkulačka katodové ochrany pro podzemní plynovody, ropovody a vodovody (ČSN EN 12954 / ČSN EN ISO 15589-1 / ASTM B843), zemnicí zinkové pásky proti střídavé AC korozi u vedení VVN a železnic (ČSN EN 15280 / ASTM B418 Typ II), dna nádrží PHM (API RP 651) a OEM hořčíkové anody bojlerů.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/kalkulacka-katodove-ochrany-cs/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Kalkulačka Katodové Ochrany a Anod MTO (ČSN EN 12954 / ČSN EN 15280 / ČSN EN ISO 15589-1)",
+    "inLanguage": "cs",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153359;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.56; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.34rem, 2.4vw, 1.98rem); line-height: 1.26; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.38rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "Role & Popis";
+      --label-3: "Rozměry";
+      --label-4: "Hrubá Hmotnost (kg)";
+      --label-5: "Kapacita (kAh)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">ČSN EN 12954 · ČSN EN ISO 15589-1 · ČSN EN 15280 · ASTM B843 · API RP 651</span>
+          <span class="chip">Česká Republika &amp; Slovensko · Plynovody, Ropovody, AC Mitigace &amp; Nádrže</span>
+        </div>
+        <nav class="nav-links" aria-label="Technické odkazy CathPro">
+          <a href="https://dongdongddd2.github.io/">Všechny CP Kalkulačky</a>
+          <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Hořčíkové Anody</a>
+          <a href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html">Zinkový Pásek AC</a>
+          <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html">MMO Anody ICCP</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Dobry%20den%20CathPro%2C%20prosime%20o%20cenovou%20nabidku%20anod%20pro%20katodovou%20ochranu">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Kalkulačka Katodové Ochrany a Galvanických Anod MTO: Podzemní Plynovody, AC Mitigace VVN/Železnic, Nádrže PHM &amp; ICCP Zemniče</h1>
+      <p>Dvoukriteriální výpočet výkazu materiálu MTO (Faradayova bilance elektrického náboje + H.B. Dwightův zemní odpor rozptylu) pro vysokotlaké a místní plynovody, ropovody a teplovody (ČSN EN 12954 / ASTM B843), zemnicí zinkové pásky podél souběhů s vedením 110–400 kV a železničními koridory (ČSN EN 15280 / ASTM B418 Typ II), dna nádrží (API RP 651) a hlubinné anodové zemniče ICCP.</p>
+      <div class="scope-banner">
+        <strong>Základ Kompletní Jednotkové Hrubé Hmotnosti (Gross Weight Basis):</strong> Všechny hmotnosti ve výkazu MTO představují <strong>Kompletní Jednotkovou Hrubou Hmotnost Sestavy (kg)</strong> (včetně aktivačního backfillu u předbalených hořčíkových anod nebo exportní cívky u pásků), balenou v překližkových bednách bez nutnosti fumigace (&le; 1 500 kg brutto/bedna).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Typické projekty v ČR, SR a střední Evropě">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="plynovod" aria-pressed="true">
+          <strong>1. Podzemní Plynovod / Vodovod v Izolaci 3LPE (ČSN EN 12954)</strong>
+          <span>1 800 m² potrubí · Půda &rho; = 2 800 &Omega;&middot;cm · 20 let · PKG-HP-32D5 M1C</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="ac_koridor" aria-pressed="false">
+          <strong>2. Souběh Potrubí s Vedením 400 kV / Železnicí (ČSN EN 15280)</strong>
+          <span>AC zemnicí zinkový pásek ASTM B418 Typ II · &rho; = 1 200 &Omega;&middot;cm · ZR-STD-12.7x14.2</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="nadrz_phm" aria-pressed="false">
+          <strong>3. Dno Nadzemní Skladovací Nádrže Ropy / PHM (API RP 651)</strong>
+          <span>1 250 m² ocelového dna · 30 let · Mříž z MMO titanového pásku MMO-RIB-12.7</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="hlubinny_iccp" aria-pressed="false">
+          <strong>4. Hlubinný Anodový Zemnič ICCP pro Magistralu / PZP</strong>
+          <span>6 500 m² potrubí / pažnic · 25 let · Trubkové MMO anody MMO-TUB-25x1000</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="csForm" class="card" onsubmit="return false;">
+        <h2>1. Parametry Potrubí / Nádrže a Půdního Prostředí</h2>
+        <fieldset>
+          <legend>Plocha Oceli, Poškození Izolace a Rezistivita Půdy</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="csSku">Model Anody CathPro</label>
+              <select id="csSku">
+                <option value="PKG-HP-32D5" selected>PKG-HP-32D5 — Hořčíková Anoda 32 lb M1C s Backfillem (33,6 kg brutto · 15,95 kAh)</option>
+                <option value="PKG-HP-17D3">PKG-HP-17D3 — Hořčíková Anoda 17 lb M1C pro Chráničky (20,4 kg brutto · 8,50 kAh)</option>
+                <option value="ZR-STD-12.7x14.2">ZR-STD-12.7x14.2 — Zinkový Pásek AC Mitigace Svitek 305 m (215,0 kg brutto)</option>
+                <option value="MMO-RIB-12.7">MMO-RIB-12.7 — MMO Titanový Pásek Dna Nádrží Svitek 152 m (7,8 kg brutto)</option>
+                <option value="MMO-TUB-25x1000">MMO-TUB-25x1000 — Trubková MMO Anoda ICCP Ø25×1000 mm (2,2 kg brutto)</option>
+                <option value="WH-MG-21x1000">WH-MG-21x1000 — OEM Hořčíková Tyč Bojlerů AZ31B Ø21,3×1000 mm (0,72 kg brutto)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="csArea">Chráněná Plocha Oceli A (m²)</label>
+              <input id="csArea" type="number" min="5" max="200000" step="20" value="1800">
+            </div>
+            <div class="field">
+              <label for="csFc">Střední Činitel Defektů Izolace f_c (%)</label>
+              <input id="csFc" type="number" min="0.5" max="100" step="0.5" value="3.5">
+            </div>
+            <div class="field">
+              <label for="csJ">Proudová Hustota Holé Oceli (mA/m²)</label>
+              <input id="csJ" type="number" min="5" max="200" step="1" value="18">
+              <small>3LPE potrubí 15-25 · Dno nádrže 20 · Pažnice 30 mA/m²</small>
+            </div>
+            <div class="field">
+              <label for="csRho">Měrný Odpor Půdy &rho; (&Omega;&middot;cm)</label>
+              <input id="csRho" type="number" min="100" max="25000" step="50" value="2800">
+              <small>Jíl 800-2000 · Hlína 2000-4500 · Písek/štěrk &gt;6000</small>
+            </div>
+            <div class="field">
+              <label for="csLife">Návrhová Životnost (Roky)</label>
+              <input id="csLife" type="number" min="1" max="40" step="1" value="20">
+            </div>
+            <div class="field">
+              <label for="csPort">Dodací Parita (CIF / DAP / FOB)</label>
+              <select id="csPort">
+                <option value="CIF Hamburg / Koper / Gdańsk (pro tranzit ČR & Slovensko)" selected>CIF Hamburg / Koper / Gdańsk (Tranzit ČR &amp; SR)</option>
+                <option value="FOB Přístav Qingdao, Čína">FOB Přístav Qingdao, Čína</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="csResH">
+        <h2 id="csResH">2. Výsledky Návrhu a Výkaz Hrubé Hmotnosti MTO</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Potřebný Počet Jednotek</div>
+            <div class="kpi-val" id="csk1V">—</div>
+            <div class="kpi-sub" id="csk1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Celková Hrubá Hmotnost</div>
+            <div class="kpi-val" id="csk2V">—</div>
+            <div class="kpi-sub" id="csk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Střední Proud &amp; Náboj</div>
+            <div class="kpi-val" id="csk3V">—</div>
+            <div class="kpi-sub" id="csk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Zemní Odpor Dwight &amp; Proud</div>
+            <div class="kpi-val" id="csk4V">—</div>
+            <div class="kpi-sub" id="csk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="csAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Poptat Přímou Cenovou Nabídku Výrobce (1-Klik WhatsApp s Výkazem MTO)</h3>
+          <p id="csCtaTxt"></p>
+          <div class="btn-row">
+            <a id="csWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Dobry" target="_blank" rel="noopener">WhatsApp Nabídka (+86 159 7878 1890)</a>
+            <a id="csSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/models/hp-32d5-magnesium-anode.html" target="_blank" rel="noopener">Oficiální Katalogový List</a>
+            <button type="button" id="csCsvBtn" class="btn btn-outline">Stáhnout Výkaz MTO (.CSV)</button>
+            <a id="csMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Odeslat E-mail</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="csCap" class="table-wrapper">
+          <table>
+            <caption id="csCap">4. Přehled Anod CathPro pro Plynovody, AC Koridory, Nádrže a Boilery (Jednotková Hrubá Hmotnost)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Kód SKU</th>
+                <th scope="col">Role &amp; Popis</th>
+                <th scope="col">Rozměry</th>
+                <th scope="col">Hrubá Hmotnost</th>
+                <th scope="col">Kapacita</th>
+              </tr>
+            </thead>
+            <tbody id="csBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Přímá Slévárna Hořčíkových, Zinkových &amp; Hliníkových Anod · Supplier MMO Titanových Anod</div>
+      <div>
+        <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Hořčíkové Anody</a> ·
+        <a href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html">Zinkové Pásky</a> ·
+        <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html">Trubkové MMO Anody</a> ·
+        <a href="https://www.cathprocp.com/magnesium-water-heater-anode-rods.html">Tyčové Anody Bojlerů</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [{"sku": "PKG-HP-32D5", "cat": "SOIL", "name": "32 lb Předbalená Vysokopotenciálová Hořčíková Anoda M1C (-1,75 V CSE) pro Podzemní Plynovody, Ropovody a Teplovody (ASTM B843 / ČSN EN 12954)", "role": "Manufacturer (Přímá Slévárna)", "dims": "130 × 135 × 535 mm (v bavlněném vaku s backfillem)", "gross_kg": 33.6, "kah": 15.95, "L_m": 0.75, "r_m": 0.105, "dv": 0.9, "url": "https://www.cathprocp.com/models/hp-32d5-magnesium-anode.html"}, {"sku": "PKG-HP-17D3", "cat": "SOIL", "name": "17 lb Předbalená Hořčíková Anoda M1C (-1,75 V CSE) pro Chráničky Křížení a Městské Rozvody Plynu/Vody (ASTM B843)", "role": "Manufacturer (Přímá Slévárna)", "dims": "115 × 120 × 450 mm (s backfillem)", "gross_kg": 20.4, "kah": 8.5, "L_m": 0.65, "r_m": 0.095, "dv": 0.9, "url": "https://www.cathprocp.com/models/hp-17d3-magnesium-anode.html"}, {"sku": "ZR-STD-12.7x14.2", "cat": "SOIL", "name": "Zinkový Pásek ASTM B418 Typ II (12,7×14,2 mm × Svitek 305 m) pro Odvedení Indukovaného Střídavého Proudu AC Koridorů VN/Železnic (ČSN EN 15280)", "role": "Manufacturer (Přímá Slévárna)", "dims": "12,7 × 14,2 mm × 305 m / svitek", "gross_kg": 215.0, "kah": 141.0, "L_m": 305.0, "r_m": 0.007, "dv": 0.25, "url": "https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html"}, {"sku": "MMO-TUB-25x1000", "cat": "ICCP", "name": "MMO Titanová Trubková Anoda Ø25 × 1000 mm (IrO2/Ta2O5) pro Hlubinné Anodové Zemniče ICCP Plynovodů a Podzemních Zásobníků Plynu (ČSN EN ISO 15589-1)", "role": "Supplier (Dokumentovaný Projektový Komplet)", "dims": "Ø25 × 1000 mm + kabelový vývod", "gross_kg": 2.2, "kah": 2190.0, "L_m": 1.0, "r_m": 0.0125, "dv": 4.0, "url": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"}, {"sku": "MMO-RIB-12.7", "cat": "ICCP", "name": "MMO Titanový Pásek (12,7×0,6 mm × Svitek 152 m) pro Mřížovou Ochranu Dna Nadzemních Nádrží Ropy a PHM (API RP 651)", "role": "Supplier (Dokumentovaný Projektový Komplet)", "dims": "12,7 × 0,6 mm × 152 m / svitek", "gross_kg": 7.8, "kah": 1330.0, "L_m": 152.0, "r_m": 0.004, "dv": 3.5, "url": "https://www.cathprocp.com/mmo-titanium-ribbon-anode.html"}, {"sku": "WH-MG-21x1000", "cat": "OEM", "name": "Extrudovaná Hořčíková Tyčová Anoda AZ31B (Ø21,3 × 1000 mm, G3/4\" / M8) pro Smaltované Boilery a Akumulační Nádrže TUV (EN 12897)", "role": "Manufacturer (Přímá Továrna)", "dims": "Ø21,3 × 1000 mm se závitovým čepem", "gross_kg": 0.72, "kah": 0.74, "L_m": 1.0, "r_m": 0.0106, "dv": 0.85, "url": "https://www.cathprocp.com/magnesium-water-heater-anode-rods.html"}];
+    const PRESETS = {
+      plynovod:      { sku: "PKG-HP-32D5",      area: 1800, fc: 3.5, j: 18, rho: 2800, life: 20 },
+      ac_koridor:    { sku: "ZR-STD-12.7x14.2", area: 3200, fc: 4.0, j: 20, rho: 1200, life: 25 },
+      nadrz_phm:     { sku: "MMO-RIB-12.7",     area: 1250, fc: 85,  j: 20, rho: 2500, life: 30 },
+      hlubinny_iccp: { sku: "MMO-TUB-25x1000",  area: 6500, fc: 12,  j: 22, rho: 3200, life: 25 }
+    };
+    let lastCs = null;
+
+    function recalcCs() {
+      const sku = document.getElementById("csSku").value;
+      const A = Math.max(5, Number(document.getElementById("csArea").value) || 1000);
+      const fc = Math.min(1, Math.max(0.005, (Number(document.getElementById("csFc").value) || 3.5) / 100));
+      const j = Math.max(5, Number(document.getElementById("csJ").value) || 18);
+      const rho = Math.max(50, Number(document.getElementById("csRho").value) || 2800);
+      const yr = Math.max(1, Number(document.getElementById("csLife").value) || 20);
+      const port = document.getElementById("csPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      const uf = m.cat === "ICCP" ? 1.0 : 0.85;
+      const iMean = (A * fc * j) / 1000;
+      const qKah = iMean * yr * 8.766;
+      const nMass = Math.ceil(qKah / (m.kah * uf));
+
+      const rhoM = rho / 100;
+      let rDw = (rhoM / (2 * Math.PI * m.L_m)) * (Math.log((4 * m.L_m) / m.r_m) - 1);
+      if (m.sku.startsWith("ZR-")) {
+        rDw = (rhoM / (2 * Math.PI * m.L_m)) * (Math.log((2 * m.L_m * m.L_m) / (m.r_m * 2.0)) - 2);
+      }
+      const iUnit = m.cat === "ICCP" ? (m.sku.startsWith("MMO-RIB") ? 6.08 : 8.0) : (m.dv / Math.max(0.02, rDw));
+      const nDw = Math.ceil((iMean * 1.25) / Math.max(0.002, iUnit));
+      const nGov = Math.max(1, nMass, nDw);
+
+      const unitWord = (m.sku.startsWith("ZR-") || m.sku.startsWith("MMO-RIB")) ? "svitků" : "ks";
+      const totGross = nGov * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("csk1V").textContent = `${nGov.toLocaleString("cs-CZ")} ${unitWord}`;
+      document.getElementById("csk1S").textContent = nDw > nMass ? `Řízeno proudem Dwight (${nDw} > ${nMass})` : `Řízeno nábojem Faraday (${nMass} >= ${nDw})`;
+      document.getElementById("csk2V").textContent = `${totGross.toLocaleString("cs-CZ", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("csk2S").textContent = `Jednotka: ${m.gross_kg} kg brutto · ${crates} beden (<=1 500 kg)`;
+      document.getElementById("csk3V").textContent = `${iMean.toFixed(2)} A`;
+      document.getElementById("csk3S").textContent = `${qKah.toFixed(1)} kAh za ${yr} let`;
+      document.getElementById("csk4V").textContent = `${rDw.toFixed(2)} Ω`;
+      document.getElementById("csk4S").textContent = `${iUnit.toFixed(3)} A / jednotka`;
+
+      document.getElementById("csAudit").innerHTML =
+        `<strong>Inženýrské Ověření (ČSN EN 12954 / ČSN EN ISO 15589-1):</strong> Zvolený model <strong>${m.sku}</strong> (${m.name}) &mdash; ` +
+        `Jednotková hrubá hmotnost: <strong>${m.gross_kg} kg</strong>, celková hrubá hmotnost zásilky: <strong>${totGross.toFixed(1)} kg</strong> v ${crates} překližkových bednách bez fumigace.`;
+
+      document.getElementById("csBody").innerHTML = MODELS.map(x => `
+        <tr class="${x.sku === m.sku ? 'active-tr' : ''}">
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(2)} kg</strong></td>
+          <td>${x.kah.toFixed(2)} kAh</td>
+        </tr>
+      `).join("");
+
+      const msg = `Dobrý den CathPro, prosíme o přímou cenovou nabídku na výkaz MTO katodové ochrany (${A} m2 ocel, ρ=${rho} Ohm-cm, ${yr} let): ${m.sku} (${m.name}) x ${nGov} ${unitWord} (Celková hrubá hmotnost: ${totGross.toFixed(1)} kg v ${crates} překližkových bednách bez fumigace <= 1 500 kg). Parita: ${port}.`;
+      document.getElementById("csCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("csWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("csSpecBtn").href = m.url;
+      document.getElementById("csMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Poptavka Anody Katodove Ochrany - ' + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastCs = { m, nGov, unitWord, totGross, crates, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("csSku").value = p.sku;
+        document.getElementById("csArea").value = p.area;
+        document.getElementById("csFc").value = p.fc;
+        document.getElementById("csJ").value = p.j;
+        document.getElementById("csRho").value = p.rho;
+        document.getElementById("csLife").value = p.life;
+        recalcCs();
+      });
+    });
+
+    document.getElementById("csForm").addEventListener("input", recalcCs);
+    document.getElementById("csForm").addEventListener("change", recalcCs);
+    document.getElementById("csCsvBtn").addEventListener("click", () => {
+      if (!lastCs) return;
+      const csv = [
+        "SKU,Popis,Mnozstvi,Jednotka,Jednotkova_Hruba_kg,Celkova_Hruba_kg,Beden,Dodani",
+        `${lastCs.m.sku},"${lastCs.m.name}",${lastCs.nGov},"${lastCs.unitWord}",${lastCs.m.gross_kg},${lastCs.totGross.toFixed(1)},${lastCs.crates},"${lastCs.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Katodova_Ochrana_MTO_${lastCs.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcCs();
+  </script>
+</body>
+</html>
